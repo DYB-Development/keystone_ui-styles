@@ -560,6 +560,10 @@
     @apply text-[13px] text-(color:--ks-color-text-secondary) dark:text-(color:--ks-color-text-secondary-dark);
   }
 
+  .ks-caption-result b {
+    @apply text-(color:--ks-color-text);
+  }
+
   .ks-facts {
     @apply gap-[calc(var(--ks-spacing)*2)] mb-[calc(var(--ks-spacing)*8)];
   }
