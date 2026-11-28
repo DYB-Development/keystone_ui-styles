@@ -556,6 +556,10 @@
     @apply text-(color:--ks-color-link) dark:text-(color:--ks-color-link-dark);
   }
 
+  .ks-caption-result {
+    @apply text-[13px];
+  }
+
   .ks-facts {
     @apply gap-[calc(var(--ks-spacing)*2)] mb-[calc(var(--ks-spacing)*8)];
   }

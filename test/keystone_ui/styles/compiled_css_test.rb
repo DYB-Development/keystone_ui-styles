@@ -6466,6 +6466,10 @@ class KeystoneUi::Styles::CompiledCssTest < Minitest::Test
     assert_match(/prefers-color-scheme: dark.*?color: var\(--ks-color-text-dark\)/m, block(".ks-panel-header-sm .ks-heading-note"))
   end
 
+  def test_result_caption_is_13px
+    assert_includes block(".ks-caption-result"), "font-size: 13px"
+  end
+
   def test_small_stat_card_value_is_22px
     assert_includes block(".ks-stat-card-value-sm"), "font-size: 22px"
   end
