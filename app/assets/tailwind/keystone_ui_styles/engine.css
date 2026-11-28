@@ -904,6 +904,10 @@
     @apply text-[15px];
   }
 
+  .ks-panel-header-sm .ks-heading-note {
+    @apply text-[15px];
+  }
+
   .ks-modal-backdrop {
     @apply bg-(color:--ks-color-backdrop);
   }
