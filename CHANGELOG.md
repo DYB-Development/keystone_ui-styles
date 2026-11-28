@@ -4,6 +4,7 @@
 
 ### Fixed
 - A value in `ks-value-list-compact` stays on one line and keeps its full width, so a narrow row wraps its label instead of breaking the value inside a number.
+- A tab in `ks-tab-bar-text-underline` draws no text underline under its label, even in a host that underlines every link, so only the active tab is underlined.
 
 ## [0.47.0] - 2026-11-28
 

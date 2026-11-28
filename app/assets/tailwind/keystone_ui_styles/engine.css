@@ -1441,7 +1441,7 @@
   }
 
   .ks-tab-bar-text-underline .ks-tab {
-    @apply text-sm;
+    @apply text-sm no-underline;
   }
 
   .ks-tab-bar-text-underline .ks-tab-active {

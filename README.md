@@ -295,7 +295,7 @@ warning 400, and 700 on a dark page.
 | `ks-tab-bar`, `ks-tab`, `ks-tab-active` | Tab switcher, a tab, and the active tab |
 | `ks-tab-bar-pills` | On a `ks-tab-bar`, draws each tab as a small outlined pill with 12px text, outlines the active tab in the accent colour, and leaves 10px under the row. Its tabs take their text size from it, so they carry no text size class of their own |
 | `ks-tab-bar-underline` | On a `ks-tab-bar`, draws the tabs as plain 13px text over a line in the border colour under the whole row, underlines the active tab in the accent colour, and leaves 16px under the row. Its tabs take their text size from it, so they carry no text size class of their own |
-| `ks-tab-bar-text-underline` | Beside `ks-tab-bar-underline`, draws the tabs in 14px text and the active tab's label and underline in the text colour, in the heading weight |
+| `ks-tab-bar-text-underline` | Beside `ks-tab-bar-underline`, draws the tabs in 14px text with no text underline under any label, and the active tab's label and underline in the text colour, in the heading weight |
 | `ks-tab-count` | A tab's count, as plain muted text after its label |
 | `ks-progress-track`, `ks-progress-bar`, `ks-meter-label` | Progress bar and its label |
 | `ks-fill-teal`, `ks-fill-orange`, `ks-fill-blue`, `ks-fill-amber` | Fill tones, each filling the background in its colour and drawing text in the colour that sits on it, in light and dark mode, and coming after `ks-progress-bar` so a progress bar given a tone takes the tone's colour |
