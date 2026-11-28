@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- `ks-panel-header-sm` on a panel's title row draws its `ks-card-title` at 15px and its `ks-heading-note` at 15px in the text colour and the strong weight, in light and dark mode.
+
 ### Fixed
 - A value in `ks-value-list-compact` stays on one line and keeps its full width, so a narrow row wraps its label instead of breaking the value inside a number.
 - A tab in `ks-tab-bar-text-underline` draws no text underline under its label, even in a host that underlines every link, so only the active tab is underlined.

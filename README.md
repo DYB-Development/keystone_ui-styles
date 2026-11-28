@@ -212,6 +212,7 @@ warning 400, and 700 on a dark page.
 | `ks-panel-shaded` | On a `ks-panel`, fills it with the shaded colour and draws its border in the same colour, for a result box |
 | `ks-panel-selected` | On a `ks-panel`, outlines it in the selected border colour, for the option in use, including a shaded one |
 | `ks-panel-action` | The row holding a panel's top-right text button, reaching 1.5 spacing units into the panel's top and right padding, with its `ks-text-button` padded by 1.5 spacing units on each side and 1 above and below and drawn with no underline |
+| `ks-panel-header-sm` | On a panel's title row, draws its `ks-card-title` at 15px and its `ks-heading-note` at 15px in the text colour and the strong weight, for a small title with a bold amount beside it |
 | `ks-input` | Text inputs, text areas and selects |
 | `ks-input-disabled` | A disabled input |
 | `ks-input-group`, `ks-input-grouped`, `ks-input-addon` | A field with short text such as `$` or `hours` inside its border: the group draws the input's border, background and focus ring, the input inside it draws neither border nor focus ring, and the addon is that short text in small muted type |
