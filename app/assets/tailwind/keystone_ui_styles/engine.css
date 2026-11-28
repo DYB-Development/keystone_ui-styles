@@ -1521,7 +1521,7 @@
   }
 
   .ks-stacked-bar-legend.ks-stacked-bar-legend-above {
-    @apply mt-0;
+    @apply mt-0 mb-[calc(var(--ks-spacing)*2)];
   }
 
   .ks-stacked-bar-legend-item {

@@ -5,6 +5,7 @@
 ### Added
 - `ks-panel-header-sm` on a panel's title row draws its `ks-card-title` at 15px and its `ks-heading-note` at 15px in the text colour and the strong weight, in light and dark mode.
 - `ks-caption-result`, beside `ks-caption` and `ks-caption-normal-case`, draws a result line at 13px in the secondary text colour, and each `b` in it in the text colour and the strong weight, in light and dark mode.
+- `ks-stacked-bar-legend-above`, beside `ks-stacked-bar-legend`, draws a legend above the bar with no space above it and 2 spacing units between it and the bar.
 
 ### Fixed
 - A value in `ks-value-list-compact` stays on one line and keeps its full width, so a narrow row wraps its label instead of breaking the value inside a number.
