@@ -6470,6 +6470,10 @@ class KeystoneUi::Styles::CompiledCssTest < Minitest::Test
     assert_includes block(".ks-caption-result"), "font-size: 13px"
   end
 
+  def test_result_caption_reads_the_secondary_text_colour
+    assert_includes block(".ks-caption-result"), "color: var(--ks-color-text-secondary)"
+  end
+
   def test_small_stat_card_value_is_22px
     assert_includes block(".ks-stat-card-value-sm"), "font-size: 22px"
   end

@@ -557,7 +557,7 @@
   }
 
   .ks-caption-result {
-    @apply text-[13px];
+    @apply text-[13px] text-(color:--ks-color-text-secondary);
   }
 
   .ks-facts {
