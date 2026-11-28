@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Fixed
+- A value in `ks-value-list-compact` stays on one line and keeps its full width, so a narrow row wraps its label instead of breaking the value inside a number.
+
 ## [0.47.0] - 2026-11-28
 
 ### Added

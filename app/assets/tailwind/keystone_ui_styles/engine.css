@@ -629,7 +629,7 @@
   }
 
   .ks-value-list-compact .ks-value-list-value {
-    @apply font-(weight:--ks-font-weight-strong) text-right whitespace-nowrap;
+    @apply font-(weight:--ks-font-weight-strong) text-right whitespace-nowrap shrink-0;
   }
 
   .ks-bar-chart-bar {

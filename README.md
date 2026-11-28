@@ -243,7 +243,7 @@ warning 400, and 700 on a dark page.
 | `ks-value-list-end` | On the list, pushes each value to the right end of its row |
 | `ks-value-list-total` | A row drawn with more weight, for a total |
 | `ks-value-list-key` | On a `ks-value-list-row`, draws its value in large text without making the row a total |
-| `ks-value-list-compact` | On the list, a compact result list: each label takes its natural width and wraps only when the row is too narrow, each value is drawn in the strong weight at the right end of its row, rows are three quarters of a spacing unit apart above and below with 3 spacing units between label and value, and no line is drawn between rows |
+| `ks-value-list-compact` | On the list, a compact result list: each label takes its natural width and wraps only when the row is too narrow, each value is drawn in the strong weight on one line at the right end of its row and never narrowed, rows are three quarters of a spacing unit apart above and below with 3 spacing units between label and value, and no line is drawn between rows |
 | `ks-bar-chart-bar`, `ks-bar-chart-bar-shaded` | A bar chart's bars, filled in the first chart colour, and a bar drawn faded |
 | `ks-bar-chart-bar-group-1` to `ks-bar-chart-bar-group-5` | On a `ks-bar-chart-bar`, fills the bar in its group's colour, from grey for the oldest group to the first chart colour for the newest |
 | `ks-bar-chart-grid` | A bar chart's grid lines |

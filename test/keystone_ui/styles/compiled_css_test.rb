@@ -6394,6 +6394,10 @@ class KeystoneUi::Styles::CompiledCssTest < Minitest::Test
     assert_includes block(".ks-value-list-compact .ks-value-list-value"), "white-space: nowrap"
   end
 
+  def test_compact_value_list_value_does_not_shrink
+    assert_includes block(".ks-value-list-compact .ks-value-list-value"), "flex-shrink: 0"
+  end
+
   def test_text_underline_tab_bar_underlines_the_active_tab_in_the_text_colour
     assert_includes block(".ks-tab-bar-text-underline .ks-tab-active[data-active]"), "border-color: var(--ks-color-text)"
   end
