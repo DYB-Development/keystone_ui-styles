@@ -211,8 +211,9 @@ warning 400, and 700 on a dark page.
 | `ks-panel-shadow` | Panel shadow |
 | `ks-panel-shaded` | On a `ks-panel`, fills it with the shaded colour and draws its border in the same colour, for a result box |
 | `ks-panel-selected` | On a `ks-panel`, outlines it in the selected border colour, for the option in use, including a shaded one |
-| `ks-panel-action` | The row holding a panel's top-right text button, reaching 1.5 spacing units into the panel's top and right padding, with its `ks-text-button` padded by 1.5 spacing units on each side and 1 above and below |
-| `ks-input` | Text inputs, text areas and selects |
+| `ks-panel-action` | The row holding a panel's top-right text button, reaching 1.5 spacing units into the panel's top and right padding, with its `ks-text-button` padded by 1.5 spacing units on each side and 1 above and below and drawn with no underline |
+| `ks-panel-header-sm` | On a panel's title row, draws its `ks-card-title` at 15px and its `ks-heading-note` at 15px in the text colour and the strong weight, for a small title with a bold amount beside it |
+| `ks-input` | Text inputs, text areas and selects, with 10 spacing units on a single select's right so its text stops before its dropdown arrow |
 | `ks-input-disabled` | A disabled input |
 | `ks-input-group`, `ks-input-grouped`, `ks-input-addon` | A field with short text such as `$` or `hours` inside its border: the group draws the input's border, background and focus ring, the input inside it draws neither border nor focus ring, and the addon is that short text in small muted type |
 | `ks-label` | Field label |
@@ -232,6 +233,7 @@ warning 400, and 700 on a dark page.
 | `ks-caption` | Small uppercase text placed above a title or figure |
 | `ks-caption-link` | Beside `ks-caption`, a caption in the link colour with space under it, such as the label above a quiz question |
 | `ks-caption-normal-case` | Beside `ks-caption`, a small muted line in the case it was written, with letters spaced normally, in the normal weight, and its links in the link colour |
+| `ks-caption-result` | Beside `ks-caption` and `ks-caption-normal-case`, a result line at 13px in the secondary text colour, with each `b` in it in the text colour and the strong weight |
 | `ks-label-caps` | The look of `ks-caption` put on another component's label, such as a stat card label, a table column heading, a value list label or a link list row's type, and it overrides that label's own size, weight and colour |
 | `ks-link` | A text link in the link colour |
 | `ks-text-button` | A button drawn as small, underlined, muted text |
@@ -243,7 +245,7 @@ warning 400, and 700 on a dark page.
 | `ks-value-list-end` | On the list, pushes each value to the right end of its row |
 | `ks-value-list-total` | A row drawn with more weight, for a total |
 | `ks-value-list-key` | On a `ks-value-list-row`, draws its value in large text without making the row a total |
-| `ks-value-list-compact` | On the list, a compact result list: each label takes its natural width and wraps only when the row is too narrow, each value is drawn in the strong weight at the right end of its row, rows are three quarters of a spacing unit apart above and below with 3 spacing units between label and value, and no line is drawn between rows |
+| `ks-value-list-compact` | On the list, a compact result list: each label takes its natural width and wraps only when the row is too narrow, each value is drawn in the strong weight on one line at the right end of its row and never narrowed, rows are three quarters of a spacing unit apart above and below with 3 spacing units between label and value, and no line is drawn between rows |
 | `ks-bar-chart-bar`, `ks-bar-chart-bar-shaded` | A bar chart's bars, filled in the first chart colour, and a bar drawn faded |
 | `ks-bar-chart-bar-group-1` to `ks-bar-chart-bar-group-5` | On a `ks-bar-chart-bar`, fills the bar in its group's colour, from grey for the oldest group to the first chart colour for the newest |
 | `ks-bar-chart-grid` | A bar chart's grid lines |
@@ -295,11 +297,12 @@ warning 400, and 700 on a dark page.
 | `ks-tab-bar`, `ks-tab`, `ks-tab-active` | Tab switcher, a tab, and the active tab |
 | `ks-tab-bar-pills` | On a `ks-tab-bar`, draws each tab as a small outlined pill with 12px text, outlines the active tab in the accent colour, and leaves 10px under the row. Its tabs take their text size from it, so they carry no text size class of their own |
 | `ks-tab-bar-underline` | On a `ks-tab-bar`, draws the tabs as plain 13px text over a line in the border colour under the whole row, underlines the active tab in the accent colour, and leaves 16px under the row. Its tabs take their text size from it, so they carry no text size class of their own |
-| `ks-tab-bar-text-underline` | Beside `ks-tab-bar-underline`, draws the tabs in 14px text and the active tab's label and underline in the text colour, in the heading weight |
+| `ks-tab-bar-text-underline` | Beside `ks-tab-bar-underline`, draws the tabs in 14px text with no text underline under any label, and the active tab's label and underline in the text colour, in the heading weight |
 | `ks-tab-count` | A tab's count, as plain muted text after its label |
 | `ks-progress-track`, `ks-progress-bar`, `ks-meter-label` | Progress bar and its label |
 | `ks-fill-teal`, `ks-fill-orange`, `ks-fill-blue`, `ks-fill-amber` | Fill tones, each filling the background in its colour and drawing text in the colour that sits on it, in light and dark mode, and coming after `ks-progress-bar` so a progress bar given a tone takes the tone's colour |
 | `ks-stacked-bar`, `ks-stacked-bar-segment`, `ks-stacked-bar-amount`, `ks-stacked-bar-tip`, `ks-stacked-bar-tip-name`, `ks-stacked-bar-tip-value`, `ks-stacked-bar-legend`, `ks-stacked-bar-legend-item`, `ks-stacked-bar-swatch`, `ks-stacked-bar-legend-value` | Stacked bar and its parts: segments half a spacing unit apart with a focus ring for the keyboard, the amount inside a segment, the tooltip drawn as an overlay with a muted name and a strong amount, and the legend under the bar with its swatches and amounts |
+| `ks-stacked-bar-legend-above` | Beside `ks-stacked-bar-legend`, a legend drawn above the bar, with no space above it and 2 spacing units between it and the bar |
 | `ks-timeline-track`, `ks-timeline-bar`, `ks-timeline-queued`, `ks-timeline-waiting`, `ks-timeline-failed` | Timeline track, a try's bar, the time a try spent queued in a neutral grey, a step's waiting bar in the warning colour, and a failed try in the danger colour |
 | `ks-funnel`, `ks-funnel-layer`, `ks-funnel-row`, `ks-funnel-label`, `ks-funnel-value`, `ks-funnel-bar`, `ks-funnel-transition`, `ks-funnel-bar-accent`, `ks-funnel-bar-sky`, `ks-funnel-bar-violet`, `ks-funnel-bar-amber`, `ks-funnel-bar-rose`, `ks-funnel-joined`, `ks-funnel-band`, `ks-funnel-band-label` | Funnel and its parts |
 | `ks-bucket`, `ks-bucket-series`, `ks-bucket-label`, `ks-bucket-goal`, `ks-bucket-percent`, `ks-bucket-tank`, `ks-bucket-actual`, `ks-bucket-fill`, `ks-bucket-fill-over`, `ks-bucket-fill-over-warning` | Bucket and its parts |

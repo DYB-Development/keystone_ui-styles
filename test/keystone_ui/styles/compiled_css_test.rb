@@ -6390,6 +6390,14 @@ class KeystoneUi::Styles::CompiledCssTest < Minitest::Test
     assert_includes block(".ks-value-list-compact .ks-value-list-value"), "text-align: right"
   end
 
+  def test_compact_value_list_value_stays_on_one_line
+    assert_includes block(".ks-value-list-compact .ks-value-list-value"), "white-space: nowrap"
+  end
+
+  def test_compact_value_list_value_does_not_shrink
+    assert_includes block(".ks-value-list-compact .ks-value-list-value"), "flex-shrink: 0"
+  end
+
   def test_text_underline_tab_bar_underlines_the_active_tab_in_the_text_colour
     assert_includes block(".ks-tab-bar-text-underline .ks-tab-active[data-active]"), "border-color: var(--ks-color-text)"
   end
@@ -6414,6 +6422,10 @@ class KeystoneUi::Styles::CompiledCssTest < Minitest::Test
     assert_includes block(".ks-tab-bar-text-underline .ks-tab"), "font-size: var(--text-sm)"
   end
 
+  def test_text_underline_tab_bar_draws_no_text_underline_under_a_tab_label
+    assert_includes block(".ks-tab-bar-text-underline .ks-tab"), "text-decoration-line: none"
+  end
+
   def test_panel_action_reaches_one_and_a_half_spacing_units_into_the_panel_s_top_padding
     assert_includes block(".ks-panel-action"), "margin-top: calc(var(--ks-spacing) * -1.5)"
   end
@@ -6428,6 +6440,66 @@ class KeystoneUi::Styles::CompiledCssTest < Minitest::Test
 
   def test_panel_action_text_button_padding_block_is_1_spacing_unit
     assert_includes block(".ks-panel-action .ks-text-button"), "padding-block: calc(var(--ks-spacing) * 1)"
+  end
+
+  def test_panel_action_text_button_draws_no_underline
+    assert_includes block(".ks-panel-action .ks-text-button"), "text-decoration-line: none"
+  end
+
+  def test_small_panel_header_draws_its_title_at_15px
+    assert_includes block(".ks-panel-header-sm .ks-card-title"), "font-size: 15px"
+  end
+
+  def test_small_panel_header_draws_its_note_at_15px
+    assert_includes block(".ks-panel-header-sm .ks-heading-note"), "font-size: 15px"
+  end
+
+  def test_small_panel_header_draws_its_note_in_the_strong_font_weight
+    assert_includes block(".ks-panel-header-sm .ks-heading-note"), "font-weight: var(--ks-font-weight-strong)"
+  end
+
+  def test_small_panel_header_draws_its_note_in_the_text_colour
+    assert_includes block(".ks-panel-header-sm .ks-heading-note"), "color: var(--ks-color-text)"
+  end
+
+  def test_small_panel_header_draws_its_note_in_the_dark_text_colour_on_a_dark_page
+    assert_match(/prefers-color-scheme: dark.*?color: var\(--ks-color-text-dark\)/m, block(".ks-panel-header-sm .ks-heading-note"))
+  end
+
+  def test_result_caption_is_13px
+    assert_includes block(".ks-caption-result"), "font-size: 13px"
+  end
+
+  def test_result_caption_reads_the_secondary_text_colour
+    assert_includes block(".ks-caption-result"), "color: var(--ks-color-text-secondary)"
+  end
+
+  def test_result_caption_reads_the_dark_secondary_text_colour_on_a_dark_page
+    assert_match(/prefers-color-scheme: dark.*?color: var\(--ks-color-text-secondary-dark\)/m, block(".ks-caption-result"))
+  end
+
+  def test_result_caption_draws_its_bold_amounts_in_the_text_colour
+    assert_includes block(".ks-caption-result b"), "color: var(--ks-color-text)"
+  end
+
+  def test_result_caption_draws_its_bold_amounts_in_the_dark_text_colour_on_a_dark_page
+    assert_match(/prefers-color-scheme: dark.*?color: var\(--ks-color-text-dark\)/m, block(".ks-caption-result b"))
+  end
+
+  def test_result_caption_draws_its_bold_amounts_in_the_strong_font_weight
+    assert_includes block(".ks-caption-result b"), "font-weight: var(--ks-font-weight-strong)"
+  end
+
+  def test_stacked_bar_legend_above_leaves_no_space_above_itself
+    assert_includes block(".ks-stacked-bar-legend.ks-stacked-bar-legend-above"), "margin-top: 0px"
+  end
+
+  def test_stacked_bar_legend_above_leaves_2_spacing_units_between_itself_and_the_bar
+    assert_includes block(".ks-stacked-bar-legend.ks-stacked-bar-legend-above"), "margin-bottom: calc(var(--ks-spacing) * 2)"
+  end
+
+  def test_select_input_leaves_room_on_its_right_for_its_dropdown_arrow
+    assert_includes block("select.ks-input:not([multiple])"), "padding-right: calc(var(--ks-spacing) * 10)"
   end
 
   def test_small_stat_card_value_is_22px
