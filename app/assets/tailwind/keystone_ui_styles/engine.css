@@ -905,7 +905,7 @@
   }
 
   .ks-panel-header-sm .ks-heading-note {
-    @apply text-[15px] font-(weight:--ks-font-weight-strong);
+    @apply text-[15px] font-(weight:--ks-font-weight-strong) text-(color:--ks-color-text);
   }
 
   .ks-modal-backdrop {

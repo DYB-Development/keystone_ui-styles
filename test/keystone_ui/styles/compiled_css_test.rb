@@ -6458,6 +6458,10 @@ class KeystoneUi::Styles::CompiledCssTest < Minitest::Test
     assert_includes block(".ks-panel-header-sm .ks-heading-note"), "font-weight: var(--ks-font-weight-strong)"
   end
 
+  def test_small_panel_header_draws_its_note_in_the_text_colour
+    assert_includes block(".ks-panel-header-sm .ks-heading-note"), "color: var(--ks-color-text)"
+  end
+
   def test_small_stat_card_value_is_22px
     assert_includes block(".ks-stat-card-value-sm"), "font-size: 22px"
   end
