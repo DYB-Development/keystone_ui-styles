@@ -6498,6 +6498,10 @@ class KeystoneUi::Styles::CompiledCssTest < Minitest::Test
     assert_includes block(".ks-stacked-bar-legend.ks-stacked-bar-legend-above"), "margin-bottom: calc(var(--ks-spacing) * 2)"
   end
 
+  def test_select_input_leaves_room_on_its_right_for_its_dropdown_arrow
+    assert_includes block("select.ks-input:not([multiple])"), "padding-right: calc(var(--ks-spacing) * 10)"
+  end
+
   def test_small_stat_card_value_is_22px
     assert_includes block(".ks-stat-card-value-sm"), "font-size: 22px"
   end

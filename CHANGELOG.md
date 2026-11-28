@@ -11,6 +11,7 @@
 - A value in `ks-value-list-compact` stays on one line and keeps its full width, so a narrow row wraps its label instead of breaking the value inside a number.
 - A tab in `ks-tab-bar-text-underline` draws no text underline under its label, even in a host that underlines every link, so only the active tab is underlined.
 - The `ks-text-button` inside `ks-panel-action` draws no underline, so a panel's top-right action reads as plain muted text.
+- A select drawn with `ks-input`, including one in `ks-form-compact`, keeps 10 spacing units of padding on its right, so its text stops before the dropdown arrow on a narrow screen.
 
 ## [0.47.0] - 2026-11-28
 
