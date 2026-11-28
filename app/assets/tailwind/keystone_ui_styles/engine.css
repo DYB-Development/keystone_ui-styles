@@ -561,7 +561,7 @@
   }
 
   .ks-caption-result b {
-    @apply text-(color:--ks-color-text) dark:text-(color:--ks-color-text-dark);
+    @apply text-(color:--ks-color-text) dark:text-(color:--ks-color-text-dark) font-(weight:--ks-font-weight-strong);
   }
 
   .ks-facts {

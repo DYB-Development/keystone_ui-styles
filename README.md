@@ -233,6 +233,7 @@ warning 400, and 700 on a dark page.
 | `ks-caption` | Small uppercase text placed above a title or figure |
 | `ks-caption-link` | Beside `ks-caption`, a caption in the link colour with space under it, such as the label above a quiz question |
 | `ks-caption-normal-case` | Beside `ks-caption`, a small muted line in the case it was written, with letters spaced normally, in the normal weight, and its links in the link colour |
+| `ks-caption-result` | Beside `ks-caption` and `ks-caption-normal-case`, a result line at 13px in the secondary text colour, with each `b` in it in the text colour and the strong weight |
 | `ks-label-caps` | The look of `ks-caption` put on another component's label, such as a stat card label, a table column heading, a value list label or a link list row's type, and it overrides that label's own size, weight and colour |
 | `ks-link` | A text link in the link colour |
 | `ks-text-button` | A button drawn as small, underlined, muted text |
