@@ -6490,6 +6490,10 @@ class KeystoneUi::Styles::CompiledCssTest < Minitest::Test
     assert_includes block(".ks-caption-result b"), "font-weight: var(--ks-font-weight-strong)"
   end
 
+  def test_stacked_bar_legend_above_leaves_no_space_above_itself
+    assert_includes block(".ks-stacked-bar-legend.ks-stacked-bar-legend-above"), "margin-top: 0px"
+  end
+
   def test_small_stat_card_value_is_22px
     assert_includes block(".ks-stat-card-value-sm"), "font-size: 22px"
   end
