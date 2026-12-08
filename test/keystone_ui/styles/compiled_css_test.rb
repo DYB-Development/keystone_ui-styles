@@ -6282,6 +6282,13 @@ class KeystoneUi::Styles::CompiledCssTest < Minitest::Test
     assert_includes block(".ks-panel.ks-panel-dashed"), "border-style: dashed"
   end
 
+  def test_violet_scale_defaults_to_tailwind_violet
+    colours = [ 100, 400, 600, 700, 900 ].to_h { |shade| [ "--ks-color-violet-#{shade}", "var(--color-violet-#{shade})" ] }
+    missing = colours.reject { |name, colour| self.class.compiled.include?("#{name}: #{colour};") }
+
+    assert_equal({}, missing)
+  end
+
   def test_key_value_list_row_draws_its_value_in_large_text
     assert_includes block(".ks-value-list-key .ks-value-list-value"), "font-size: var(--text-lg)"
   end
