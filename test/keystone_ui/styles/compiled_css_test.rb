@@ -6301,6 +6301,12 @@ class KeystoneUi::Styles::CompiledCssTest < Minitest::Test
     assert_operator contrast(border, resolve("var(--ks-color-surface-dark)")), :>=, 3
   end
 
+  def test_dashed_panel_border_is_a_colour_no_status_tone_uses
+    tones = %w[success warning danger info].map { |tone| resolve("var(--ks-color-#{tone}-600)") } << resolve("var(--ks-color-border)")
+
+    refute_includes tones, light_value(".ks-panel.ks-panel-dashed", "border-color")
+  end
+
   def test_key_value_list_row_draws_its_value_in_large_text
     assert_includes block(".ks-value-list-key .ks-value-list-value"), "font-size: var(--text-lg)"
   end
