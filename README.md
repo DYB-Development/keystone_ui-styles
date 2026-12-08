@@ -189,6 +189,12 @@ An alert uses shades 50 and 800, and 900 and 300 on a dark page. A badge uses
 100 and 700, and 900 and 400 on a dark page. A warning card's border uses
 warning 400, and 700 on a dark page.
 
+`--ks-color-violet-100`, `-400`, `-600`, `-700` and `-900` default to Tailwind's
+violet, a colour no status uses. `ks-panel-dashed` beside `ks-panel` draws the
+panel's border dashed in violet 600, and 400 on a dark page, and changes nothing
+else about the panel. `ks-badge-violet` beside `ks-badge` draws a badge in the
+same shades as the status badges.
+
 ```css
 :root {
   --ks-radius-control: 9999px;

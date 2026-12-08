@@ -330,6 +330,11 @@
     --ks-color-fail: #dc3c3d;
     --ks-color-shaded: var(--color-surface-100);
     --ks-color-shaded-dark: var(--color-surface-800);
+    --ks-color-violet-100: var(--color-violet-100);
+    --ks-color-violet-400: var(--color-violet-400);
+    --ks-color-violet-600: var(--color-violet-600);
+    --ks-color-violet-700: var(--color-violet-700);
+    --ks-color-violet-900: var(--color-violet-900);
   }
 
   html {
@@ -800,6 +805,10 @@
     @apply bg-(color:--ks-color-info-100) text-(color:--ks-color-info-700) dark:bg-(color:--ks-color-info-900)/50 dark:text-(color:--ks-color-info-400);
   }
 
+  .ks-badge-violet {
+    @apply bg-(color:--ks-color-violet-100) text-(color:--ks-color-violet-700) dark:bg-(color:--ks-color-violet-900)/50 dark:text-(color:--ks-color-violet-400);
+  }
+
   .ks-chip-row {
     @apply flex gap-[calc(var(--ks-spacing)*2)];
   }
@@ -898,6 +907,10 @@
 
   .ks-panel.ks-panel-shaded {
     @apply bg-(color:--ks-color-shaded) dark:bg-(color:--ks-color-shaded-dark) border-(color:--ks-color-shaded) dark:border-(color:--ks-color-shaded-dark);
+  }
+
+  .ks-panel.ks-panel-dashed {
+    @apply border-dashed border-(color:--ks-color-violet-600) dark:border-(color:--ks-color-violet-400);
   }
 
   .ks-panel.ks-panel-selected {

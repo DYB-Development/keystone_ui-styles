@@ -6278,6 +6278,59 @@ class KeystoneUi::Styles::CompiledCssTest < Minitest::Test
     assert_operator position(".ks-panel.ks-panel-selected"), :>, position(".ks-panel.ks-panel-shaded")
   end
 
+  def test_dashed_panel_draws_a_dashed_border
+    assert_includes block(".ks-panel.ks-panel-dashed"), "border-style: dashed"
+  end
+
+  def test_violet_scale_defaults_to_tailwind_violet
+    colours = [ 100, 400, 600, 700, 900 ].to_h { |shade| [ "--ks-color-violet-#{shade}", "var(--color-violet-#{shade})" ] }
+    missing = colours.reject { |name, colour| self.class.compiled.include?("#{name}: #{colour};") }
+
+    assert_equal({}, missing)
+  end
+
+  def test_dashed_panel_border_stands_out_against_the_surface_on_a_light_page
+    border = light_value(".ks-panel.ks-panel-dashed", "border-color")
+
+    assert_operator contrast(border, resolve("var(--ks-color-surface)")), :>=, 3
+  end
+
+  def test_dashed_panel_border_stands_out_against_the_surface_on_a_dark_page
+    border = dark_value(".ks-panel.ks-panel-dashed", "border-color")
+
+    assert_operator contrast(border, resolve("var(--ks-color-surface-dark)")), :>=, 3
+  end
+
+  def test_dashed_panel_border_is_a_colour_no_status_tone_uses
+    tones = %w[success warning danger info].map { |tone| resolve("var(--ks-color-#{tone}-600)") } << resolve("var(--ks-color-border)")
+
+    refute_includes tones, light_value(".ks-panel.ks-panel-dashed", "border-color")
+  end
+
+  def test_dashed_panel_changes_only_the_panel_border_so_a_top_edge_or_tone_stays
+    properties = block(".ks-panel.ks-panel-dashed").scan(/^\s*([\w-]+): /).flatten
+
+    assert_empty properties.grep_v(/\A(--tw-)?border-/)
+  end
+
+  def test_dashed_panel_comes_after_shaded_so_a_shaded_dashed_panel_shows_its_violet_border
+    assert_operator position(".ks-panel.ks-panel-dashed"), :>, position(".ks-panel.ks-panel-shaded")
+  end
+
+  def test_selected_panel_comes_after_dashed_so_a_selected_dashed_panel_shows_the_selected_border
+    assert_operator position(".ks-panel.ks-panel-selected"), :>, position(".ks-panel.ks-panel-dashed")
+  end
+
+  def test_violet_badge_text_is_readable_against_its_fill_on_a_light_page
+    assert_operator light_contrast(".ks-badge-violet"), :>=, 4.5
+  end
+
+  def test_violet_badge_text_is_readable_against_its_fill_on_a_dark_page
+    fill = half_over(dark_value(".ks-badge-violet", "background-color"), resolve("var(--ks-color-surface-dark)"))
+
+    assert_operator contrast(dark_value(".ks-badge-violet", "color"), fill), :>=, 4.5
+  end
+
   def test_key_value_list_row_draws_its_value_in_large_text
     assert_includes block(".ks-value-list-key .ks-value-list-value"), "font-size: var(--text-lg)"
   end
@@ -6560,6 +6613,29 @@ class KeystoneUi::Styles::CompiledCssTest < Minitest::Test
     value
   end
 
+  def contrast(first, second)
+    first, second = luminance(first), luminance(second)
+    (([ first, second ].max + 0.05) / ([ first, second ].min + 0.05)).round(2)
+  end
+
+  def half_over(colour, backdrop)
+    channels = linear_channels(colour).zip(linear_channels(backdrop)).map { |front, back| (gamma(front) + gamma(back)) / 2 }
+    format("#%02x%02x%02x", *channels.map { |channel| (channel * 255).round })
+  end
+
+  def gamma(channel)
+    channel <= 0.0031308 ? channel * 12.92 : (1.055 * (channel**(1 / 2.4))) - 0.055
+  end
+
+  def dark_value(selector, property)
+    resolve(block(selector)[/prefers-color-scheme: dark.*?^\s*#{property}: ([^;]*);$/m, 1])
+  end
+
+  def resolve(value)
+    value = self.class.compiled[/^\s*#{Regexp.last_match(1)}: (.*);$/, 1] while value&.match(/\Avar\((--[\w-]+)\)\z/)
+    value
+  end
+
   def luminance(colour)
     red, green, blue = linear_channels(colour)
     (0.2126 * red) + (0.7152 * green) + (0.0722 * blue)
@@ -6573,7 +6649,9 @@ class KeystoneUi::Styles::CompiledCssTest < Minitest::Test
   end
 
   def hex_to_linear(hex)
-    hex.delete("#").scan(/../).map do |pair|
+    hex = hex.delete("#")
+    hex = hex.chars.map { |digit| digit * 2 }.join if hex.length == 3
+    hex.scan(/../).map do |pair|
       channel = pair.to_i(16) / 255.0
       channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055)**2.4
     end
