@@ -906,7 +906,7 @@
   }
 
   .ks-panel.ks-panel-dashed {
-    @apply border-dashed border-(color:--ks-color-violet-600);
+    @apply border-dashed border-(color:--ks-color-violet-600) dark:border-(color:--ks-color-violet-400);
   }
 
   .ks-panel.ks-panel-selected {

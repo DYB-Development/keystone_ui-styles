@@ -6295,6 +6295,12 @@ class KeystoneUi::Styles::CompiledCssTest < Minitest::Test
     assert_operator contrast(border, resolve("var(--ks-color-surface)")), :>=, 3
   end
 
+  def test_dashed_panel_border_stands_out_against_the_surface_on_a_dark_page
+    border = dark_value(".ks-panel.ks-panel-dashed", "border-color")
+
+    assert_operator contrast(border, resolve("var(--ks-color-surface-dark)")), :>=, 3
+  end
+
   def test_key_value_list_row_draws_its_value_in_large_text
     assert_includes block(".ks-value-list-key .ks-value-list-value"), "font-size: var(--text-lg)"
   end
@@ -6580,6 +6586,10 @@ class KeystoneUi::Styles::CompiledCssTest < Minitest::Test
   def contrast(first, second)
     first, second = luminance(first), luminance(second)
     (([ first, second ].max + 0.05) / ([ first, second ].min + 0.05)).round(2)
+  end
+
+  def dark_value(selector, property)
+    resolve(block(selector)[/prefers-color-scheme: dark.*?^\s*#{property}: (.*);$/m, 1])
   end
 
   def resolve(value)
