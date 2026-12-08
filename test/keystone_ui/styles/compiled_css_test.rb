@@ -6289,6 +6289,12 @@ class KeystoneUi::Styles::CompiledCssTest < Minitest::Test
     assert_equal({}, missing)
   end
 
+  def test_dashed_panel_border_stands_out_against_the_surface_on_a_light_page
+    border = light_value(".ks-panel.ks-panel-dashed", "border-color")
+
+    assert_operator contrast(border, resolve("var(--ks-color-surface)")), :>=, 3
+  end
+
   def test_key_value_list_row_draws_its_value_in_large_text
     assert_includes block(".ks-value-list-key .ks-value-list-value"), "font-size: var(--text-lg)"
   end
@@ -6571,6 +6577,16 @@ class KeystoneUi::Styles::CompiledCssTest < Minitest::Test
     value
   end
 
+  def contrast(first, second)
+    first, second = luminance(first), luminance(second)
+    (([ first, second ].max + 0.05) / ([ first, second ].min + 0.05)).round(2)
+  end
+
+  def resolve(value)
+    value = self.class.compiled[/^\s*#{Regexp.last_match(1)}: (.*);$/, 1] while value&.match(/\Avar\((--[\w-]+)\)\z/)
+    value
+  end
+
   def luminance(colour)
     red, green, blue = linear_channels(colour)
     (0.2126 * red) + (0.7152 * green) + (0.0722 * blue)
@@ -6584,7 +6600,9 @@ class KeystoneUi::Styles::CompiledCssTest < Minitest::Test
   end
 
   def hex_to_linear(hex)
-    hex.delete("#").scan(/../).map do |pair|
+    hex = hex.delete("#")
+    hex = hex.chars.map { |digit| digit * 2 }.join if hex.length == 3
+    hex.scan(/../).map do |pair|
       channel = pair.to_i(16) / 255.0
       channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055)**2.4
     end
