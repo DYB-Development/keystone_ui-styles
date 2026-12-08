@@ -6317,6 +6317,10 @@ class KeystoneUi::Styles::CompiledCssTest < Minitest::Test
     assert_operator position(".ks-panel.ks-panel-dashed"), :>, position(".ks-panel.ks-panel-shaded")
   end
 
+  def test_selected_panel_comes_after_dashed_so_a_selected_dashed_panel_shows_the_selected_border
+    assert_operator position(".ks-panel.ks-panel-selected"), :>, position(".ks-panel.ks-panel-dashed")
+  end
+
   def test_key_value_list_row_draws_its_value_in_large_text
     assert_includes block(".ks-value-list-key .ks-value-list-value"), "font-size: var(--text-lg)"
   end
