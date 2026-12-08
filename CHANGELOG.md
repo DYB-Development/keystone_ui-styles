@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.49.0] - 2026-12-08
+
 ### Added
 - `ks-panel-dashed`, beside `ks-panel`, draws the panel's border dashed in violet 600, and violet 400 on a dark page, and changes nothing else about the panel.
 - `ks-panel-dashed` comes after `ks-panel-shaded` and before `ks-panel-selected`, so a shaded dashed panel shows the violet border and a selected one shows the selected border.
