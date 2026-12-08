@@ -6313,6 +6313,10 @@ class KeystoneUi::Styles::CompiledCssTest < Minitest::Test
     assert_empty properties.grep_v(/\A(--tw-)?border-/)
   end
 
+  def test_dashed_panel_comes_after_shaded_so_a_shaded_dashed_panel_shows_its_violet_border
+    assert_operator position(".ks-panel.ks-panel-dashed"), :>, position(".ks-panel.ks-panel-shaded")
+  end
+
   def test_key_value_list_row_draws_its_value_in_large_text
     assert_includes block(".ks-value-list-key .ks-value-list-value"), "font-size: var(--text-lg)"
   end
