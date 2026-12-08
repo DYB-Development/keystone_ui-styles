@@ -900,6 +900,10 @@
     @apply bg-(color:--ks-color-shaded) dark:bg-(color:--ks-color-shaded-dark) border-(color:--ks-color-shaded) dark:border-(color:--ks-color-shaded-dark);
   }
 
+  .ks-panel.ks-panel-dashed {
+    @apply border-dashed;
+  }
+
   .ks-panel.ks-panel-selected {
     @apply border-(color:--ks-color-selected-border);
   }
