@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Added
+- `ks-panel-dashed`, beside `ks-panel`, draws the panel's border dashed in violet 600, and violet 400 on a dark page, and changes nothing else about the panel.
+- `ks-panel-dashed` comes after `ks-panel-shaded` and before `ks-panel-selected`, so a shaded dashed panel shows the violet border and a selected one shows the selected border.
+- `ks-badge-violet`, beside `ks-badge`, draws a badge in violet 100 and 700, and in violet 900 at half strength and violet 400 on a dark page.
+- `--ks-color-violet-100`, `-400`, `-600`, `-700` and `-900` set the violet shades, defaulting to Tailwind's violet.
+
 ## [0.48.0] - 2026-11-28
 
 ### Added
