@@ -6321,6 +6321,10 @@ class KeystoneUi::Styles::CompiledCssTest < Minitest::Test
     assert_operator position(".ks-panel.ks-panel-selected"), :>, position(".ks-panel.ks-panel-dashed")
   end
 
+  def test_violet_badge_text_is_readable_against_its_fill_on_a_light_page
+    assert_operator light_contrast(".ks-badge-violet"), :>=, 4.5
+  end
+
   def test_key_value_list_row_draws_its_value_in_large_text
     assert_includes block(".ks-value-list-key .ks-value-list-value"), "font-size: var(--text-lg)"
   end
