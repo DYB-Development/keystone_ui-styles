@@ -6325,6 +6325,12 @@ class KeystoneUi::Styles::CompiledCssTest < Minitest::Test
     assert_operator light_contrast(".ks-badge-violet"), :>=, 4.5
   end
 
+  def test_violet_badge_text_is_readable_against_its_fill_on_a_dark_page
+    fill = half_over(dark_value(".ks-badge-violet", "background-color"), resolve("var(--ks-color-surface-dark)"))
+
+    assert_operator contrast(dark_value(".ks-badge-violet", "color"), fill), :>=, 4.5
+  end
+
   def test_key_value_list_row_draws_its_value_in_large_text
     assert_includes block(".ks-value-list-key .ks-value-list-value"), "font-size: var(--text-lg)"
   end
@@ -6612,8 +6618,17 @@ class KeystoneUi::Styles::CompiledCssTest < Minitest::Test
     (([ first, second ].max + 0.05) / ([ first, second ].min + 0.05)).round(2)
   end
 
+  def half_over(colour, backdrop)
+    channels = linear_channels(colour).zip(linear_channels(backdrop)).map { |front, back| (gamma(front) + gamma(back)) / 2 }
+    format("#%02x%02x%02x", *channels.map { |channel| (channel * 255).round })
+  end
+
+  def gamma(channel)
+    channel <= 0.0031308 ? channel * 12.92 : (1.055 * (channel**(1 / 2.4))) - 0.055
+  end
+
   def dark_value(selector, property)
-    resolve(block(selector)[/prefers-color-scheme: dark.*?^\s*#{property}: (.*);$/m, 1])
+    resolve(block(selector)[/prefers-color-scheme: dark.*?^\s*#{property}: ([^;]*);$/m, 1])
   end
 
   def resolve(value)

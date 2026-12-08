@@ -806,7 +806,7 @@
   }
 
   .ks-badge-violet {
-    @apply bg-(color:--ks-color-violet-100) text-(color:--ks-color-violet-700);
+    @apply bg-(color:--ks-color-violet-100) text-(color:--ks-color-violet-700) dark:bg-(color:--ks-color-violet-900)/50 dark:text-(color:--ks-color-violet-400);
   }
 
   .ks-chip-row {
